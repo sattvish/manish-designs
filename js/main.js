@@ -372,9 +372,10 @@
             html.setAttribute('data-theme', 'dark');
         }
 
-        // Wire up both toggle buttons (desktop + mobile)
+        // Wire up all .theme-toggle buttons (single button inside nav <ul>)
         document.querySelectorAll('.theme-toggle').forEach(function (btn) {
-            btn.addEventListener('click', function () {
+            btn.addEventListener('click', function (e) {
+                e.stopPropagation();
                 const isDark = html.getAttribute('data-theme') === 'dark';
                 if (isDark) {
                     html.removeAttribute('data-theme');

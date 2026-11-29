@@ -4992,6 +4992,19 @@ img.u-pull-left {
  * # THEME TOGGLE BUTTON
  * ------------------------------------------------------------------- */
 
+/* The <li> that wraps the toggle sits at the end of the nav <ul>.
+ * On desktop it shows as an icon button inline with the other links.
+ * On mobile (≤800px) the nav drops down and the toggle appears as
+ * a full-width row inside that panel, matching menu item height.
+ */
+
+.theme-toggle-li {
+    flex: none;
+    /* don't stretch like the other flex items */
+    padding: 0;
+    border-right: none !important;
+}
+
 .theme-toggle {
     display: flex;
     align-items: center;
@@ -5000,33 +5013,38 @@ img.u-pull-left {
     height: var(--header-height);
     background: none;
     border: none;
+    border-left: 1px solid var(--color-border);
     cursor: pointer;
     padding: 0;
     margin: 0;
-    flex-shrink: 0;
     color: var(--color-text-dark);
     transition: color 0.3s ease;
     position: relative;
+    -webkit-tap-highlight-color: transparent;
 }
 
-.theme-toggle:hover {
+.theme-toggle:hover,
+.theme-toggle:focus {
     color: var(--color-1);
+    outline: none;
 }
 
 .theme-toggle svg {
     width: 18px;
     height: 18px;
+    flex-shrink: 0;
     transition: opacity 0.3s ease, transform 0.4s ease;
+    pointer-events: none;
 }
 
-/* sun icon — shown in dark mode to switch back to light */
+/* Sun — visible only in dark mode */
 .theme-toggle .icon-sun {
     position: absolute;
     opacity: 0;
     transform: rotate(90deg) scale(0.6);
 }
 
-/* moon icon — shown in light mode to switch to dark */
+/* Moon — visible only in light mode */
 .theme-toggle .icon-moon {
     opacity: 1;
     transform: rotate(0deg) scale(1);
@@ -5042,32 +5060,64 @@ img.u-pull-left {
     transform: rotate(-90deg) scale(0.6);
 }
 
-/* position inside the desktop nav row */
-.main-nav-wrap {
-    display: flex;
-    align-items: stretch;
+/* ------------------------------------------------------------------- 
+ * responsive: theme toggle
+ * ------------------------------------------------------------------- */
+
+/* Tablet / small desktop — keep inline but tighten width */
+@media screen and (max-width: 1200px) {
+    .theme-toggle {
+        width: calc(var(--header-height) * 0.9);
+    }
 }
 
-.main-nav-wrap .theme-toggle {
-    border-left: 1px solid var(--color-border);
-}
-
-/* mobile: show toggle inside mobile header */
-.header-mobile .theme-toggle {
-    position: absolute;
-    top: 0;
-    right: var(--header-height);
-    /* sit left of the hamburger */
-    display: none;
-}
-
+/* Mobile — nav panel drops down; toggle becomes a list item row */
 @media screen and (max-width: 800px) {
-    .header-mobile .theme-toggle {
-        display: flex;
+
+    .theme-toggle-li {
+        display: block;
+        border: none !important;
     }
 
-    .main-nav-wrap .theme-toggle {
-        display: none;
+    .theme-toggle {
+        width: 100%;
+        height: var(--vspace-2);
+        border-left: none;
+        border-top: 1px solid var(--color-border);
+        justify-content: flex-start;
+        padding: 0 2.8rem;
+        gap: 1.2rem;
+        font-family: var(--font-2);
+        font-size: var(--text-md);
+        font-weight: 600;
+        color: var(--color-text);
+    }
+
+    /* Show a text label next to the icon on mobile */
+    .theme-toggle::after {
+        content: "Dark Mode";
+        font-family: var(--font-2);
+        font-size: var(--text-md);
+        font-weight: 600;
+        color: inherit;
+    }
+
+    [data-theme="dark"] .theme-toggle::after {
+        content: "Light Mode";
+    }
+
+    .theme-toggle svg {
+        position: static;
+        width: 22px;
+        height: 22px;
+    }
+}
+
+/* Touch devices — ensure tap target is comfortable */
+@media (hover: none) and (pointer: coarse) {
+    .theme-toggle {
+        min-width: 44px;
+        min-height: 44px;
     }
 }
 
