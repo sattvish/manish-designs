@@ -5083,24 +5083,28 @@ img.u-pull-left {
 
     .theme-toggle {
         width: 100%;
-        height: var(--vspace-2);
+        height: auto;
         border-left: none;
         border-top: 1px solid var(--color-border);
         justify-content: flex-start;
-        padding: 0 2.8rem;
+        padding: var(--vspace-0_5) 2.8rem;
         gap: 1.2rem;
         font-family: var(--font-2);
-        font-size: var(--text-md);
-        font-weight: 600;
+        font-size: 12px;
+        font-weight: 500;
+        letter-spacing: .35em;
+        text-transform: uppercase;
         color: var(--color-text);
     }
 
-    /* Show a text label next to the icon on mobile */
+    /* Text label next to the icon — same style as nav links */
     .theme-toggle::after {
         content: "Dark Mode";
         font-family: var(--font-2);
-        font-size: var(--text-md);
-        font-weight: 600;
+        font-size: 12px;
+        font-weight: 500;
+        letter-spacing: .35em;
+        text-transform: uppercase;
         color: inherit;
     }
 
@@ -5110,8 +5114,8 @@ img.u-pull-left {
 
     .theme-toggle svg {
         position: static;
-        width: 22px;
-        height: 22px;
+        width: 16px;
+        height: 16px;
     }
 }
 
