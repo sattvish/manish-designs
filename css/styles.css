@@ -5020,45 +5020,59 @@ img.u-pull-left {
     padding: 0;
     margin: 0;
     color: var(--color-text-dark);
-    transition: color 0.3s ease;
+    opacity: 1;
+    transition: opacity 0.2s ease;
     position: relative;
     -webkit-tap-highlight-color: transparent;
 }
 
 .theme-toggle:hover,
 .theme-toggle:focus {
-    color: var(--color-1);
+    color: var(--color-text-dark);
+    opacity: 0.6;
     outline: none;
+}
+
+[data-theme="dark"] .theme-toggle:hover,
+[data-theme="dark"] .theme-toggle:focus {
+    color: var(--color-text-dark);
+    opacity: 0.6;
 }
 
 .theme-toggle svg {
     width: 18px;
     height: 18px;
     flex-shrink: 0;
-    transition: opacity 0.3s ease, transform 0.4s ease;
     pointer-events: none;
+    /* no transition on opacity here — controlled per-icon below */
 }
 
-/* Sun — visible only in dark mode */
+/* Sun — hidden in light mode, visible in dark mode */
 .theme-toggle .icon-sun {
     position: absolute;
     opacity: 0;
+    visibility: hidden;
     transform: rotate(90deg) scale(0.6);
+    transition: opacity 0.3s ease, transform 0.4s ease, visibility 0.3s;
 }
 
-/* Moon — visible only in light mode */
+/* Moon — visible in light mode, hidden in dark mode */
 .theme-toggle .icon-moon {
     opacity: 1;
+    visibility: visible;
     transform: rotate(0deg) scale(1);
+    transition: opacity 0.3s ease, transform 0.4s ease, visibility 0.3s;
 }
 
 [data-theme="dark"] .theme-toggle .icon-sun {
     opacity: 1;
+    visibility: visible;
     transform: rotate(0deg) scale(1);
 }
 
 [data-theme="dark"] .theme-toggle .icon-moon {
     opacity: 0;
+    visibility: hidden;
     transform: rotate(-90deg) scale(0.6);
 }
 
