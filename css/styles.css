@@ -4833,6 +4833,245 @@ img.u-pull-left {
 }
 
 
+/* ===================================================================
+ * # DARK THEME
+ *
+ * Applied via [data-theme="dark"] on <html>
+ * ------------------------------------------------------------------- */
+
+[data-theme="dark"] {
+
+    /* primary colors — same red hue, slightly adjusted for dark bg
+     */
+    --color-1: hsla(4, 80%, 55%, 1);
+    --color-1-lighter: hsla(4, 80%, 80%, 1);
+    --color-1-light: hsla(4, 80%, 65%, 1);
+    --color-1-dark: hsla(4, 80%, 45%, 1);
+    --color-1-darker: hsla(4, 80%, 35%, 1);
+
+    /* shades
+     */
+    --color-black: #ffffff;
+    --color-gray-19: #1e1e1e;
+    --color-gray-18: #2a2a2a;
+    --color-gray-17: #333333;
+    --color-gray-16: #3d3d3d;
+    --color-gray-15: #4a4a4a;
+    --color-gray-14: #595959;
+    --color-gray-13: #6b6b6b;
+    --color-gray-12: #7e7e7e;
+    --color-gray-11: #929292;
+    --color-gray-10: #a8a8a8;
+    --color-gray-9: #1a1a1a;
+    --color-gray-8: #2e2e2e;
+    --color-gray-7: #888888;
+    --color-gray-6: #777777;
+    --color-gray-5: #666666;
+    --color-gray-4: #c0c0c0;
+    --color-gray-3: #b0b0b0;
+    --color-gray-2: #a0a0a0;
+    --color-gray-1: #d0d0d0;
+    --color-white: #121212;
+
+    /* text
+     */
+    --color-text: #c8c8c8;
+    --color-text-dark: #f0f0f0;
+    --color-text-light: #888888;
+    --color-placeholder: #555555;
+
+    /* buttons
+     */
+    --color-btn: #1e1e1e;
+    --color-btn-text: #f0f0f0;
+    --color-btn-hover: var(--color-1);
+    --color-btn-hover-text: #ffffff;
+    --color-btn-primary: var(--color-1-dark);
+    --color-btn-primary-text: #ffffff;
+    --color-btn-primary-hover: var(--color-1-darker);
+    --color-btn-primary-hover-text: #ffffff;
+    --color-btn-stroke: transparent;
+    --color-btn-stroke-text: var(--color-1-light);
+    --color-btn-stroke-hover: var(--color-1-dark);
+    --color-btn-stroke-hover-text: #ffffff;
+
+    /* preloader
+     */
+    --color-preloader-bg: #121212;
+    --color-loader: var(--color-1);
+    --color-loader-light: rgba(226, 39, 24, 0.15);
+
+    /* others
+     */
+    --color-body: #121212;
+    --color-border: rgba(255, 255, 255, .08);
+}
+
+/* dark theme — component overrides that can't be driven by variables alone
+ */
+[data-theme="dark"] body {
+    background-color: #121212;
+}
+
+[data-theme="dark"] .s-header {
+    background: rgba(18, 18, 18, 0.9);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+[data-theme="dark"] .header-mobile {
+    background: rgba(18, 18, 18, 0.9);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+[data-theme="dark"] .main-nav-wrap {
+    background-color: #121212;
+}
+
+[data-theme="dark"] .s-logic-pixels {
+    background: #1a1a1a;
+}
+
+[data-theme="dark"] .modal-popup {
+    background-color: #1e1e1e;
+}
+
+[data-theme="dark"] .modal-popup h5 {
+    color: #f0f0f0;
+}
+
+[data-theme="dark"] .modal-popup__details {
+    background-color: #2a2a2a;
+    color: #c8c8c8;
+}
+
+[data-theme="dark"] .cursor-dot {
+    background-color: #ffffff;
+}
+
+[data-theme="dark"] .cursor-ring {
+    border-color: #ffffff;
+}
+
+[data-theme="dark"] .ss-go-top a {
+    background-color: #121212;
+    border-color: #c8c8c8;
+}
+
+[data-theme="dark"] .text-pretitle.with-line {
+    color: #f0f0f0;
+}
+
+[data-theme="dark"] .folio-list__item-pic::after {
+    color: #ffffff;
+}
+
+[data-theme="dark"] code,
+[data-theme="dark"] pre {
+    background: #1e1e1e;
+    border-color: #2e2e2e;
+    color: #c8c8c8;
+}
+
+[data-theme="dark"] .tag {
+    background: #2a2a2a;
+    color: #c8c8c8;
+}
+
+[data-theme="dark"] .step-number {
+    background: #f0f0f0;
+    color: #121212;
+}
+
+[data-theme="dark"] .toast-notification {
+    background-color: #f0f0f0;
+    color: #121212;
+}
+
+
+/* ===================================================================
+ * # THEME TOGGLE BUTTON
+ * ------------------------------------------------------------------- */
+
+.theme-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--header-height);
+    height: var(--header-height);
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    margin: 0;
+    flex-shrink: 0;
+    color: var(--color-text-dark);
+    transition: color 0.3s ease;
+    position: relative;
+}
+
+.theme-toggle:hover {
+    color: var(--color-1);
+}
+
+.theme-toggle svg {
+    width: 18px;
+    height: 18px;
+    transition: opacity 0.3s ease, transform 0.4s ease;
+}
+
+/* sun icon — shown in dark mode to switch back to light */
+.theme-toggle .icon-sun {
+    position: absolute;
+    opacity: 0;
+    transform: rotate(90deg) scale(0.6);
+}
+
+/* moon icon — shown in light mode to switch to dark */
+.theme-toggle .icon-moon {
+    opacity: 1;
+    transform: rotate(0deg) scale(1);
+}
+
+[data-theme="dark"] .theme-toggle .icon-sun {
+    opacity: 1;
+    transform: rotate(0deg) scale(1);
+}
+
+[data-theme="dark"] .theme-toggle .icon-moon {
+    opacity: 0;
+    transform: rotate(-90deg) scale(0.6);
+}
+
+/* position inside the desktop nav row */
+.main-nav-wrap {
+    display: flex;
+    align-items: stretch;
+}
+
+.main-nav-wrap .theme-toggle {
+    border-left: 1px solid var(--color-border);
+}
+
+/* mobile: show toggle inside mobile header */
+.header-mobile .theme-toggle {
+    position: absolute;
+    top: 0;
+    right: var(--header-height);
+    /* sit left of the hamburger */
+    display: none;
+}
+
+@media screen and (max-width: 800px) {
+    .header-mobile .theme-toggle {
+        display: flex;
+    }
+
+    .main-nav-wrap .theme-toggle {
+        display: none;
+    }
+}
+
+
 /* Toast Notification
  * ===================================================================== */
 .toast-notification {

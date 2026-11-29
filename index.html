@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html class="no-js ss-preload" lang="en">
+
 <head>
 
     <!--- basic page needs
@@ -12,6 +13,15 @@
     <!-- mobile specific metas
     ================================================== -->
     <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Theme preference — must run before CSS paints to avoid flash
+    ================================================== -->
+    <script>
+        (function () {
+            var t = localStorage.getItem('manish-theme');
+            if (t === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+        })();
+    </script>
 
     <!-- CSS
     ================================================== -->
@@ -68,6 +78,26 @@
 
             <div class="header-mobile">
                 <span class="mobile-home-link"><a href="index.html">Manish.</a></span>
+                <button class="theme-toggle" id="theme-toggle-mobile" aria-label="Toggle dark mode">
+                    <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                    </svg>
+                    <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5" />
+                        <line x1="12" y1="1" x2="12" y2="3" />
+                        <line x1="12" y1="21" x2="12" y2="23" />
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+                        <line x1="1" y1="12" x2="3" y2="12" />
+                        <line x1="21" y1="12" x2="23" y2="12" />
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+                    </svg>
+                </button>
                 <a class="mobile-menu-toggle" href="#0"><span>Menu</span></a>
             </div>
 
@@ -82,6 +112,26 @@
                         <li><a href="#contact" class="smoothscroll">Say Hello</a></li>
                     </ul>
                 </nav>
+                <button class="theme-toggle" id="theme-toggle-desktop" aria-label="Toggle dark mode">
+                    <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                    </svg>
+                    <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5" />
+                        <line x1="12" y1="1" x2="12" y2="3" />
+                        <line x1="12" y1="21" x2="12" y2="23" />
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+                        <line x1="1" y1="12" x2="3" y2="12" />
+                        <line x1="21" y1="12" x2="23" y2="12" />
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+                    </svg>
+                </button>
             </div>
 
         </header> <!-- end s-header -->
@@ -118,7 +168,11 @@
                 </div> <!-- end intro content -->
 
                 <a href="#expertise" class="intro-scrolldown smoothscroll">
-                    <svg width="24" height="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill-rule="evenodd" clip-rule="evenodd"><path d="M11 21.883l-6.235-7.527-.765.644 7.521 9 7.479-9-.764-.645-6.236 7.529v-21.884h-1v21.883z"/></svg>
+                    <svg width="24" height="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"
+                        fill-rule="evenodd" clip-rule="evenodd">
+                        <path
+                            d="M11 21.883l-6.235-7.527-.765.644 7.521 9 7.479-9-.764-.645-6.236 7.529v-21.884h-1v21.883z" />
+                    </svg>
                 </a>
 
             </section> <!-- end s-intro -->
@@ -142,9 +196,10 @@
                             <img src="images/icons/product strategy.svg" alt="Product Strategy Icon" />
                         </div>
                         <h3 class="expertise-title">Product Strategy & UX Leadership</h3>
-                        <p class="expertise-desc">Defining product direction aligned with user needs and business goals.</p>
+                        <p class="expertise-desc">Defining product direction aligned with user needs and business goals.
+                        </p>
                     </div>
-                    
+
                     <div class="column lg-3 md-6 tab-12 expertise-item" data-animate-el>
                         <div class="expertise-icon">
                             <img src="images/icons/user research.svg" alt="User Research Icon" />
@@ -152,21 +207,23 @@
                         <h3 class="expertise-title">User Research & Usability Testing</h3>
                         <p class="expertise-desc">Using research, testing, and insights to guide design decisions.</p>
                     </div>
-                    
+
                     <div class="column lg-3 md-6 tab-12 expertise-item" data-animate-el>
                         <div class="expertise-icon">
                             <img src="images/icons/ai driven product.svg" alt="AI Driven Product Icon" />
                         </div>
                         <h3 class="expertise-title">AI-Driven Product Design</h3>
-                        <p class="expertise-desc">Designing intelligent workflows and automation within digital products.</p>
+                        <p class="expertise-desc">Designing intelligent workflows and automation within digital
+                            products.</p>
                     </div>
-                    
+
                     <div class="column lg-3 md-6 tab-12 expertise-item" data-animate-el>
                         <div class="expertise-icon">
                             <img src="images/icons/design system.svg" alt="Design System Icon" />
                         </div>
                         <h3 class="expertise-title">Design Systems & Accessibility</h3>
-                        <p class="expertise-desc">Building scalable, accessible systems for consistent user experiences.</p>
+                        <p class="expertise-desc">Building scalable, accessible systems for consistent user experiences.
+                        </p>
                     </div>
                 </div>
 
@@ -188,16 +245,19 @@
                         <p class="h1" data-animate-el>
                             Here are some of my favorite projects I have done lately. Feel free to check them out.
                         </p>
-    
+
                         <ul class="folio-list row block-lg-one-half block-stack-on-1000">
 
                             <li class="folio-list__item column" data-animate-el>
-                                <a class="folio-list__item-link" href="https://www.behance.net/gallery/227524945/Designing-Intelligent-Workflows-for-the-BFSI-Ecosystem" target="_blank">
+                                <a class="folio-list__item-link"
+                                    href="https://www.behance.net/gallery/227524945/Designing-Intelligent-Workflows-for-the-BFSI-Ecosystem"
+                                    target="_blank">
                                     <div class="folio-list__item-pic">
                                         <img src="images/portfolio/vahana.png"
-                                             srcset="images/portfolio/vahana.png 1x, images/portfolio/vahana.png 2x"  alt="">
+                                            srcset="images/portfolio/vahana.png 1x, images/portfolio/vahana.png 2x"
+                                            alt="">
                                     </div>
-                                    
+
                                     <div class="folio-list__item-text">
                                         <div class="folio-list__item-cat">
                                             Website
@@ -207,18 +267,28 @@
                                         </div>
                                     </div>
                                 </a>
-                                <a class="folio-list__proj-link" href="https://www.behance.net/gallery/227524945/Designing-Intelligent-Workflows-for-the-BFSI-Ecosystem" title="project link" target="_blank">
-                                    <svg width="15" height="15" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8.14645 3.14645C8.34171 2.95118 8.65829 2.95118 8.85355 3.14645L12.8536 7.14645C13.0488 7.34171 13.0488 7.65829 12.8536 7.85355L8.85355 11.8536C8.65829 12.0488 8.34171 12.0488 8.14645 11.8536C7.95118 11.6583 7.95118 11.3417 8.14645 11.1464L11.2929 8H2.5C2.22386 8 2 7.77614 2 7.5C2 7.22386 2.22386 7 2.5 7H11.2929L8.14645 3.85355C7.95118 3.65829 7.95118 3.34171 8.14645 3.14645Z" fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"></path></svg>
+                                <a class="folio-list__proj-link"
+                                    href="https://www.behance.net/gallery/227524945/Designing-Intelligent-Workflows-for-the-BFSI-Ecosystem"
+                                    title="project link" target="_blank">
+                                    <svg width="15" height="15" viewBox="0 0 15 15" fill="none"
+                                        xmlns="http://www.w3.org/2000/svg">
+                                        <path
+                                            d="M8.14645 3.14645C8.34171 2.95118 8.65829 2.95118 8.85355 3.14645L12.8536 7.14645C13.0488 7.34171 13.0488 7.65829 12.8536 7.85355L8.85355 11.8536C8.65829 12.0488 8.34171 12.0488 8.14645 11.8536C7.95118 11.6583 7.95118 11.3417 8.14645 11.1464L11.2929 8H2.5C2.22386 8 2 7.77614 2 7.5C2 7.22386 2.22386 7 2.5 7H11.2929L8.14645 3.85355C7.95118 3.65829 7.95118 3.34171 8.14645 3.14645Z"
+                                            fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"></path>
+                                    </svg>
                                 </a>
                             </li> <!--end folio-list__item -->
 
-                             <li class="folio-list__item column" data-animate-el>
-                                <a class="folio-list__item-link" href="https://www.behance.net/gallery/241800325/Defining-Excellence-for-Buyers-and-Artists" target="_blank">
+                            <li class="folio-list__item column" data-animate-el>
+                                <a class="folio-list__item-link"
+                                    href="https://www.behance.net/gallery/241800325/Defining-Excellence-for-Buyers-and-Artists"
+                                    target="_blank">
                                     <div class="folio-list__item-pic">
-                                        <img src="images/portfolio/artisan.png" 
-                                             srcset="images/portfolio/artisan.png 1x, images/portfolio/artisan.png 2x" alt="">
+                                        <img src="images/portfolio/artisan.png"
+                                            srcset="images/portfolio/artisan.png 1x, images/portfolio/artisan.png 2x"
+                                            alt="">
                                     </div>
-                                    
+
                                     <div class="folio-list__item-text">
                                         <div class="folio-list__item-cat">
                                             Website
@@ -228,18 +298,28 @@
                                         </div>
                                     </div>
                                 </a>
-                                <a class="folio-list__proj-link" href="https://www.behance.net/gallery/241800325/Defining-Excellence-for-Buyers-and-Artists" title="project link" target="_blank">
-                                    <svg width="15" height="15" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8.14645 3.14645C8.34171 2.95118 8.65829 2.95118 8.85355 3.14645L12.8536 7.14645C13.0488 7.34171 13.0488 7.65829 12.8536 7.85355L8.85355 11.8536C8.65829 12.0488 8.34171 12.0488 8.14645 11.8536C7.95118 11.6583 7.95118 11.3417 8.14645 11.1464L11.2929 8H2.5C2.22386 8 2 7.77614 2 7.5C2 7.22386 2.22386 7 2.5 7H11.2929L8.14645 3.85355C7.95118 3.65829 7.95118 3.34171 8.14645 3.14645Z" fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"></path></svg>
+                                <a class="folio-list__proj-link"
+                                    href="https://www.behance.net/gallery/241800325/Defining-Excellence-for-Buyers-and-Artists"
+                                    title="project link" target="_blank">
+                                    <svg width="15" height="15" viewBox="0 0 15 15" fill="none"
+                                        xmlns="http://www.w3.org/2000/svg">
+                                        <path
+                                            d="M8.14645 3.14645C8.34171 2.95118 8.65829 2.95118 8.85355 3.14645L12.8536 7.14645C13.0488 7.34171 13.0488 7.65829 12.8536 7.85355L8.85355 11.8536C8.65829 12.0488 8.34171 12.0488 8.14645 11.8536C7.95118 11.6583 7.95118 11.3417 8.14645 11.1464L11.2929 8H2.5C2.22386 8 2 7.77614 2 7.5C2 7.22386 2.22386 7 2.5 7H11.2929L8.14645 3.85355C7.95118 3.65829 7.95118 3.34171 8.14645 3.14645Z"
+                                            fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"></path>
+                                    </svg>
                                 </a>
                             </li> <!--end folio-list__item -->
 
                             <li class="folio-list__item column" data-animate-el>
-                                <a class="folio-list__item-link" href="https://www.behance.net/gallery/168720533/Shopping-Made-Comfortable-Convenient-UX-Case-Study" target="_blank">
+                                <a class="folio-list__item-link"
+                                    href="https://www.behance.net/gallery/168720533/Shopping-Made-Comfortable-Convenient-UX-Case-Study"
+                                    target="_blank">
                                     <div class="folio-list__item-pic">
                                         <img src="images/portfolio/porter.png"
-                                             srcset="images/portfolio/porter.png 1x, images/portfolio/porter.png 2x"  alt="">
+                                            srcset="images/portfolio/porter.png 1x, images/portfolio/porter.png 2x"
+                                            alt="">
                                     </div>
-                                    
+
                                     <div class="folio-list__item-text">
                                         <div class="folio-list__item-cat">
                                             Mobile App
@@ -249,18 +329,28 @@
                                         </div>
                                     </div>
                                 </a>
-                                <a class="folio-list__proj-link" href="https://www.behance.net/gallery/168720533/Shopping-Made-Comfortable-Convenient-UX-Case-Study" title="project link" target="_blank">
-                                    <svg width="15" height="15" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8.14645 3.14645C8.34171 2.95118 8.65829 2.95118 8.85355 3.14645L12.8536 7.14645C13.0488 7.34171 13.0488 7.65829 12.8536 7.85355L8.85355 11.8536C8.65829 12.0488 8.34171 12.0488 8.14645 11.8536C7.95118 11.6583 7.95118 11.3417 8.14645 11.1464L11.2929 8H2.5C2.22386 8 2 7.77614 2 7.5C2 7.22386 2.22386 7 2.5 7H11.2929L8.14645 3.85355C7.95118 3.65829 7.95118 3.34171 8.14645 3.14645Z" fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"></path></svg>
+                                <a class="folio-list__proj-link"
+                                    href="https://www.behance.net/gallery/168720533/Shopping-Made-Comfortable-Convenient-UX-Case-Study"
+                                    title="project link" target="_blank">
+                                    <svg width="15" height="15" viewBox="0 0 15 15" fill="none"
+                                        xmlns="http://www.w3.org/2000/svg">
+                                        <path
+                                            d="M8.14645 3.14645C8.34171 2.95118 8.65829 2.95118 8.85355 3.14645L12.8536 7.14645C13.0488 7.34171 13.0488 7.65829 12.8536 7.85355L8.85355 11.8536C8.65829 12.0488 8.34171 12.0488 8.14645 11.8536C7.95118 11.6583 7.95118 11.3417 8.14645 11.1464L11.2929 8H2.5C2.22386 8 2 7.77614 2 7.5C2 7.22386 2.22386 7 2.5 7H11.2929L8.14645 3.85355C7.95118 3.65829 7.95118 3.34171 8.14645 3.14645Z"
+                                            fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"></path>
+                                    </svg>
                                 </a>
                             </li> <!--end folio-list__item -->
 
                             <li class="folio-list__item column" data-animate-el>
-                                <a class="folio-list__item-link" href="https://www.behance.net/gallery/149236061/Natalie-Mills-Womens-Fashion-Accessories-Website" target="_blank">
+                                <a class="folio-list__item-link"
+                                    href="https://www.behance.net/gallery/149236061/Natalie-Mills-Womens-Fashion-Accessories-Website"
+                                    target="_blank">
                                     <div class="folio-list__item-pic">
                                         <img src="images/portfolio/natalieMills.png"
-                                             srcset="images/portfolio/natalieMills.png 1x, images/portfolio/natalieMills.png 2x" alt="">
+                                            srcset="images/portfolio/natalieMills.png 1x, images/portfolio/natalieMills.png 2x"
+                                            alt="">
                                     </div>
-                                    
+
                                     <div class="folio-list__item-text">
                                         <div class="folio-list__item-cat">
                                             Website
@@ -270,19 +360,29 @@
                                         </div>
                                     </div>
                                 </a>
-                                <a class="folio-list__proj-link" href="https://www.behance.net/gallery/149236061/Natalie-Mills-Womens-Fashion-Accessories-Website" title="project link" target="_blank">
-                                    <svg width="15" height="15" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8.14645 3.14645C8.34171 2.95118 8.65829 2.95118 8.85355 3.14645L12.8536 7.14645C13.0488 7.34171 13.0488 7.65829 12.8536 7.85355L8.85355 11.8536C8.65829 12.0488 8.34171 12.0488 8.14645 11.8536C7.95118 11.6583 7.95118 11.3417 8.14645 11.1464L11.2929 8H2.5C2.22386 8 2 7.77614 2 7.5C2 7.22386 2.22386 7 2.5 7H11.2929L8.14645 3.85355C7.95118 3.65829 7.95118 3.34171 8.14645 3.14645Z" fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"></path></svg>
+                                <a class="folio-list__proj-link"
+                                    href="https://www.behance.net/gallery/149236061/Natalie-Mills-Womens-Fashion-Accessories-Website"
+                                    title="project link" target="_blank">
+                                    <svg width="15" height="15" viewBox="0 0 15 15" fill="none"
+                                        xmlns="http://www.w3.org/2000/svg">
+                                        <path
+                                            d="M8.14645 3.14645C8.34171 2.95118 8.65829 2.95118 8.85355 3.14645L12.8536 7.14645C13.0488 7.34171 13.0488 7.65829 12.8536 7.85355L8.85355 11.8536C8.65829 12.0488 8.34171 12.0488 8.14645 11.8536C7.95118 11.6583 7.95118 11.3417 8.14645 11.1464L11.2929 8H2.5C2.22386 8 2 7.77614 2 7.5C2 7.22386 2.22386 7 2.5 7H11.2929L8.14645 3.85355C7.95118 3.65829 7.95118 3.34171 8.14645 3.14645Z"
+                                            fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"></path>
+                                    </svg>
                                 </a>
                             </li> <!--end folio-list__item -->
 
 
-                        <li class="folio-list__item column" data-animate-el>
-                                <a class="folio-list__item-link" href="https://www.behance.net/gallery/141493927/VarnaLove-Re-defining-Dating-App" target="_blank">
+                            <li class="folio-list__item column" data-animate-el>
+                                <a class="folio-list__item-link"
+                                    href="https://www.behance.net/gallery/141493927/VarnaLove-Re-defining-Dating-App"
+                                    target="_blank">
                                     <div class="folio-list__item-pic">
-                                        <img src="images/portfolio/varnaLove.png" 
-                                             srcset="images/portfolio/varnaLove.png 1x, images/portfolio/varnaLove.png 2x" alt="">
+                                        <img src="images/portfolio/varnaLove.png"
+                                            srcset="images/portfolio/varnaLove.png 1x, images/portfolio/varnaLove.png 2x"
+                                            alt="">
                                     </div>
-                                    
+
                                     <div class="folio-list__item-text">
                                         <div class="folio-list__item-cat">
                                             Mobile App
@@ -292,19 +392,29 @@
                                         </div>
                                     </div>
                                 </a>
-                                <a class="folio-list__proj-link" href="https://www.behance.net/gallery/141493927/VarnaLove-Re-defining-Dating-App" title="project link" target="_blank">
-                                    <svg width="15" height="15" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8.14645 3.14645C8.34171 2.95118 8.65829 2.95118 8.85355 3.14645L12.8536 7.14645C13.0488 7.34171 13.0488 7.65829 12.8536 7.85355L8.85355 11.8536C8.65829 12.0488 8.34171 12.0488 8.14645 11.8536C7.95118 11.6583 7.95118 11.3417 8.14645 11.1464L11.2929 8H2.5C2.22386 8 2 7.77614 2 7.5C2 7.22386 2.22386 7 2.5 7H11.2929L8.14645 3.85355C7.95118 3.65829 7.95118 3.34171 8.14645 3.14645Z" fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"></path></svg>
+                                <a class="folio-list__proj-link"
+                                    href="https://www.behance.net/gallery/141493927/VarnaLove-Re-defining-Dating-App"
+                                    title="project link" target="_blank">
+                                    <svg width="15" height="15" viewBox="0 0 15 15" fill="none"
+                                        xmlns="http://www.w3.org/2000/svg">
+                                        <path
+                                            d="M8.14645 3.14645C8.34171 2.95118 8.65829 2.95118 8.85355 3.14645L12.8536 7.14645C13.0488 7.34171 13.0488 7.65829 12.8536 7.85355L8.85355 11.8536C8.65829 12.0488 8.34171 12.0488 8.14645 11.8536C7.95118 11.6583 7.95118 11.3417 8.14645 11.1464L11.2929 8H2.5C2.22386 8 2 7.77614 2 7.5C2 7.22386 2.22386 7 2.5 7H11.2929L8.14645 3.85355C7.95118 3.65829 7.95118 3.34171 8.14645 3.14645Z"
+                                            fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"></path>
+                                    </svg>
                                 </a>
                             </li> <!--end folio-list__item -->
-                            
+
 
                             <li class="folio-list__item column" data-animate-el>
-                                <a class="folio-list__item-link" href="https://www.behance.net/gallery/132348745/NuTrack-App-UX-Case-Study" target="_blank">
+                                <a class="folio-list__item-link"
+                                    href="https://www.behance.net/gallery/132348745/NuTrack-App-UX-Case-Study"
+                                    target="_blank">
                                     <div class="folio-list__item-pic">
-                                        <img src="images/portfolio/nutrack.png" 
-                                             srcset="images/portfolio/nutrack.png 1x, images/portfolio/nutrack.png 2x" alt="">
+                                        <img src="images/portfolio/nutrack.png"
+                                            srcset="images/portfolio/nutrack.png 1x, images/portfolio/nutrack.png 2x"
+                                            alt="">
                                     </div>
-                                    
+
                                     <div class="folio-list__item-text">
                                         <div class="folio-list__item-cat">
                                             Mobile App
@@ -314,12 +424,19 @@
                                         </div>
                                     </div>
                                 </a>
-                                <a class="folio-list__proj-link" href="https://www.behance.net/gallery/132348745/NuTrack-App-UX-Case-Study" title="project link" target="_blank">
-                                    <svg width="15" height="15" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8.14645 3.14645C8.34171 2.95118 8.65829 2.95118 8.85355 3.14645L12.8536 7.14645C13.0488 7.34171 13.0488 7.65829 12.8536 7.85355L8.85355 11.8536C8.65829 12.0488 8.34171 12.0488 8.14645 11.8536C7.95118 11.6583 7.95118 11.3417 8.14645 11.1464L11.2929 8H2.5C2.22386 8 2 7.77614 2 7.5C2 7.22386 2.22386 7 2.5 7H11.2929L8.14645 3.85355C7.95118 3.65829 7.95118 3.34171 8.14645 3.14645Z" fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"></path></svg>
+                                <a class="folio-list__proj-link"
+                                    href="https://www.behance.net/gallery/132348745/NuTrack-App-UX-Case-Study"
+                                    title="project link" target="_blank">
+                                    <svg width="15" height="15" viewBox="0 0 15 15" fill="none"
+                                        xmlns="http://www.w3.org/2000/svg">
+                                        <path
+                                            d="M8.14645 3.14645C8.34171 2.95118 8.65829 2.95118 8.85355 3.14645L12.8536 7.14645C13.0488 7.34171 13.0488 7.65829 12.8536 7.85355L8.85355 11.8536C8.65829 12.0488 8.34171 12.0488 8.14645 11.8536C7.95118 11.6583 7.95118 11.3417 8.14645 11.1464L11.2929 8H2.5C2.22386 8 2 7.77614 2 7.5C2 7.22386 2.22386 7 2.5 7H11.2929L8.14645 3.85355C7.95118 3.65829 7.95118 3.34171 8.14645 3.14645Z"
+                                            fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"></path>
+                                    </svg>
                                 </a>
                             </li> <!--end folio-list__item -->
 
-                            
+
 
                         </ul> <!-- end folio-list -->
 
@@ -344,15 +461,25 @@
                     </div>
 
                     <div class="column lg-7 md-12 about-content__text">
-                        <p class="about-lead" data-animate-el>A UX / Product Designer focused on creating intuitive, user-centered digital products that balance usability, clarity, and strong visual design.</p><p data-animate-el>With a deep understanding of user behavior and product thinking, the approach centers on designing interfaces that not only look refined but also solve real user problems. From shaping product experiences to improving complex workflows, the process combines research, strategy, and thoughtful design to deliver practical, high-impact digital solutions.</p>
-                        
-                        <a href="https://drive.google.com/file/d/1P37cBzyWo1wqLypyIArQGoMHXN6_LWat/view?usp=sharing" class="btn btn--medium about-cta magnetic-btn" data-animate-el target="_blank">Download CV</a>
-                    </div></div> <!-- about-info -->
+                        <p class="about-lead" data-animate-el>A UX / Product Designer focused on creating intuitive,
+                            user-centered digital products that balance usability, clarity, and strong visual design.
+                        </p>
+                        <p data-animate-el>With a deep understanding of user behavior and product thinking, the approach
+                            centers on designing interfaces that not only look refined but also solve real user
+                            problems. From shaping product experiences to improving complex workflows, the process
+                            combines research, strategy, and thoughtful design to deliver practical, high-impact digital
+                            solutions.</p>
+
+                        <a href="https://drive.google.com/file/d/1P37cBzyWo1wqLypyIArQGoMHXN6_LWat/view?usp=sharing"
+                            class="btn btn--medium about-cta magnetic-btn" data-animate-el target="_blank">Download
+                            CV</a>
+                    </div>
+                </div> <!-- about-info -->
 
             </section> <!-- end s-about -->
 
 
-             <!-- ### writings
+            <!-- ### writings
             ================================================== -->
             <section id="writings" class="s-works target-section">
 
@@ -367,17 +494,20 @@
                         <p class="h1" data-animate-el>
                             A collection of my writings on design, creativity and product thinking.
                         </p>
-    
+
                         <ul class="folio-list row block-lg-one-half block-stack-on-1000">
 
 
-                        <li class="folio-list__item column" data-animate-el>
-                                <a class="folio-list__item-link" href="https://medium.com/@manishmehta_66970/how-to-create-an-ai-empowered-design-system-that-thinks-with-you-f09f608a5448" target="_blank">
+                            <li class="folio-list__item column" data-animate-el>
+                                <a class="folio-list__item-link"
+                                    href="https://medium.com/@manishmehta_66970/how-to-create-an-ai-empowered-design-system-that-thinks-with-you-f09f608a5448"
+                                    target="_blank">
                                     <div class="folio-list__item-pic">
                                         <img src="images/portfolio/ai_DesignSystem.png"
-                                             srcset="images/portfolio/ai_DesignSystem.png 1x, images/portfolio/ai_DesignSystem.png 2x"  alt="">
+                                            srcset="images/portfolio/ai_DesignSystem.png 1x, images/portfolio/ai_DesignSystem.png 2x"
+                                            alt="">
                                     </div>
-                                    
+
                                     <div class="folio-list__item-text">
 
                                         <div class="folio-list__item-title">
@@ -386,21 +516,31 @@
                                         <div class="folio-list__item-cat">
                                             <br>A UX Designer’s Guide
                                         </div>
-                                        
+
                                     </div>
                                 </a>
-                                <a class="folio-list__proj-link" href="https://medium.com/@manishmehta_66970/how-to-create-an-ai-empowered-design-system-that-thinks-with-you-f09f608a5448" title="project link" target="_blank">
-                                    <svg width="15" height="15" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8.14645 3.14645C8.34171 2.95118 8.65829 2.95118 8.85355 3.14645L12.8536 7.14645C13.0488 7.34171 13.0488 7.65829 12.8536 7.85355L8.85355 11.8536C8.65829 12.0488 8.34171 12.0488 8.14645 11.8536C7.95118 11.6583 7.95118 11.3417 8.14645 11.1464L11.2929 8H2.5C2.22386 8 2 7.77614 2 7.5C2 7.22386 2.22386 7 2.5 7H11.2929L8.14645 3.85355C7.95118 3.65829 7.95118 3.34171 8.14645 3.14645Z" fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"></path></svg>
+                                <a class="folio-list__proj-link"
+                                    href="https://medium.com/@manishmehta_66970/how-to-create-an-ai-empowered-design-system-that-thinks-with-you-f09f608a5448"
+                                    title="project link" target="_blank">
+                                    <svg width="15" height="15" viewBox="0 0 15 15" fill="none"
+                                        xmlns="http://www.w3.org/2000/svg">
+                                        <path
+                                            d="M8.14645 3.14645C8.34171 2.95118 8.65829 2.95118 8.85355 3.14645L12.8536 7.14645C13.0488 7.34171 13.0488 7.65829 12.8536 7.85355L8.85355 11.8536C8.65829 12.0488 8.34171 12.0488 8.14645 11.8536C7.95118 11.6583 7.95118 11.3417 8.14645 11.1464L11.2929 8H2.5C2.22386 8 2 7.77614 2 7.5C2 7.22386 2.22386 7 2.5 7H11.2929L8.14645 3.85355C7.95118 3.65829 7.95118 3.34171 8.14645 3.14645Z"
+                                            fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"></path>
+                                    </svg>
                                 </a>
                             </li> <!--end folio-list__item -->
 
                             <li class="folio-list__item column" data-animate-el>
-                                <a class="folio-list__item-link" href="https://medium.com/@manishmehta_66970/balancing-cognitive-load-in-ux-design-strategies-for-seamless-user-experiences-18d2f94d892d" target="_blank">
+                                <a class="folio-list__item-link"
+                                    href="https://medium.com/@manishmehta_66970/balancing-cognitive-load-in-ux-design-strategies-for-seamless-user-experiences-18d2f94d892d"
+                                    target="_blank">
                                     <div class="folio-list__item-pic">
-                                        <img src="images/portfolio/cognitiveLoad.png" 
-                                             srcset="images/portfolio/cognitiveLoad.png 1x, images/portfolio/cognitiveLoad.png 2x" alt="">
+                                        <img src="images/portfolio/cognitiveLoad.png"
+                                            srcset="images/portfolio/cognitiveLoad.png 1x, images/portfolio/cognitiveLoad.png 2x"
+                                            alt="">
                                     </div>
-                                    
+
                                     <div class="folio-list__item-text">
 
                                         <div class="folio-list__item-title">
@@ -409,21 +549,31 @@
                                         <div class="folio-list__item-cat">
                                             <br>Strategies for Seamless User Experiences
                                         </div>
-                                        
+
                                     </div>
                                 </a>
-                                <a class="folio-list__proj-link" href="https://medium.com/@manishmehta_66970/balancing-cognitive-load-in-ux-design-strategies-for-seamless-user-experiences-18d2f94d892d" title="project link" target="_blank">
-                                    <svg width="15" height="15" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8.14645 3.14645C8.34171 2.95118 8.65829 2.95118 8.85355 3.14645L12.8536 7.14645C13.0488 7.34171 13.0488 7.65829 12.8536 7.85355L8.85355 11.8536C8.65829 12.0488 8.34171 12.0488 8.14645 11.8536C7.95118 11.6583 7.95118 11.3417 8.14645 11.1464L11.2929 8H2.5C2.22386 8 2 7.77614 2 7.5C2 7.22386 2.22386 7 2.5 7H11.2929L8.14645 3.85355C7.95118 3.65829 7.95118 3.34171 8.14645 3.14645Z" fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"></path></svg>
+                                <a class="folio-list__proj-link"
+                                    href="https://medium.com/@manishmehta_66970/balancing-cognitive-load-in-ux-design-strategies-for-seamless-user-experiences-18d2f94d892d"
+                                    title="project link" target="_blank">
+                                    <svg width="15" height="15" viewBox="0 0 15 15" fill="none"
+                                        xmlns="http://www.w3.org/2000/svg">
+                                        <path
+                                            d="M8.14645 3.14645C8.34171 2.95118 8.65829 2.95118 8.85355 3.14645L12.8536 7.14645C13.0488 7.34171 13.0488 7.65829 12.8536 7.85355L8.85355 11.8536C8.65829 12.0488 8.34171 12.0488 8.14645 11.8536C7.95118 11.6583 7.95118 11.3417 8.14645 11.1464L11.2929 8H2.5C2.22386 8 2 7.77614 2 7.5C2 7.22386 2.22386 7 2.5 7H11.2929L8.14645 3.85355C7.95118 3.65829 7.95118 3.34171 8.14645 3.14645Z"
+                                            fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"></path>
+                                    </svg>
                                 </a>
                             </li> <!--end folio-list__item -->
 
                             <li class="folio-list__item column" data-animate-el>
-                                <a class="folio-list__item-link" href="https://medium.com/design-systems-collective/building-a-bulletproof-design-system-a-ux-designers-guide-a879fd22d25f" target="_blank">
+                                <a class="folio-list__item-link"
+                                    href="https://medium.com/design-systems-collective/building-a-bulletproof-design-system-a-ux-designers-guide-a879fd22d25f"
+                                    target="_blank">
                                     <div class="folio-list__item-pic">
                                         <img src="images/portfolio/designSystem.png"
-                                             srcset="images/portfolio/designSystem.png 1x, images/portfolio/designSystem.png 2x"  alt="">
+                                            srcset="images/portfolio/designSystem.png 1x, images/portfolio/designSystem.png 2x"
+                                            alt="">
                                     </div>
-                                    
+
                                     <div class="folio-list__item-text">
 
                                         <div class="folio-list__item-title">
@@ -432,21 +582,31 @@
                                         <div class="folio-list__item-cat">
                                             <br>A UX Designer’s Guide
                                         </div>
-                                        
+
                                     </div>
                                 </a>
-                                <a class="folio-list__proj-link" href="https://medium.com/design-systems-collective/building-a-bulletproof-design-system-a-ux-designers-guide-a879fd22d25f" title="project link" target="_blank">
-                                    <svg width="15" height="15" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8.14645 3.14645C8.34171 2.95118 8.65829 2.95118 8.85355 3.14645L12.8536 7.14645C13.0488 7.34171 13.0488 7.65829 12.8536 7.85355L8.85355 11.8536C8.65829 12.0488 8.34171 12.0488 8.14645 11.8536C7.95118 11.6583 7.95118 11.3417 8.14645 11.1464L11.2929 8H2.5C2.22386 8 2 7.77614 2 7.5C2 7.22386 2.22386 7 2.5 7H11.2929L8.14645 3.85355C7.95118 3.65829 7.95118 3.34171 8.14645 3.14645Z" fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"></path></svg>
+                                <a class="folio-list__proj-link"
+                                    href="https://medium.com/design-systems-collective/building-a-bulletproof-design-system-a-ux-designers-guide-a879fd22d25f"
+                                    title="project link" target="_blank">
+                                    <svg width="15" height="15" viewBox="0 0 15 15" fill="none"
+                                        xmlns="http://www.w3.org/2000/svg">
+                                        <path
+                                            d="M8.14645 3.14645C8.34171 2.95118 8.65829 2.95118 8.85355 3.14645L12.8536 7.14645C13.0488 7.34171 13.0488 7.65829 12.8536 7.85355L8.85355 11.8536C8.65829 12.0488 8.34171 12.0488 8.14645 11.8536C7.95118 11.6583 7.95118 11.3417 8.14645 11.1464L11.2929 8H2.5C2.22386 8 2 7.77614 2 7.5C2 7.22386 2.22386 7 2.5 7H11.2929L8.14645 3.85355C7.95118 3.65829 7.95118 3.34171 8.14645 3.14645Z"
+                                            fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"></path>
+                                    </svg>
                                 </a>
                             </li> <!--end folio-list__item -->
 
                             <li class="folio-list__item column" data-animate-el>
-                                <a class="folio-list__item-link" href="https://medium.com/@manishmehta_66970/how-conversational-ai-is-shaping-the-future-of-ux-design-7ac667ea945c" target="_blank">
+                                <a class="folio-list__item-link"
+                                    href="https://medium.com/@manishmehta_66970/how-conversational-ai-is-shaping-the-future-of-ux-design-7ac667ea945c"
+                                    target="_blank">
                                     <div class="folio-list__item-pic">
                                         <img src="images/portfolio/conversationalAI.png"
-                                             srcset="images/portfolio/conversationalAI.png 1x, images/portfolio/conversationalAI.png 2x"  alt="">
+                                            srcset="images/portfolio/conversationalAI.png 1x, images/portfolio/conversationalAI.png 2x"
+                                            alt="">
                                     </div>
-                                    
+
                                     <div class="folio-list__item-text">
 
                                         <div class="folio-list__item-title">
@@ -455,11 +615,18 @@
                                         <div class="folio-list__item-cat">
                                             <br>A UX Designer’s Guide
                                         </div>
-                                        
+
                                     </div>
                                 </a>
-                                <a class="folio-list__proj-link" href="https://medium.com/@manishmehta_66970/how-conversational-ai-is-shaping-the-future-of-ux-design-7ac667ea945c" title="project link" target="_blank">
-                                    <svg width="15" height="15" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8.14645 3.14645C8.34171 2.95118 8.65829 2.95118 8.85355 3.14645L12.8536 7.14645C13.0488 7.34171 13.0488 7.65829 12.8536 7.85355L8.85355 11.8536C8.65829 12.0488 8.34171 12.0488 8.14645 11.8536C7.95118 11.6583 7.95118 11.3417 8.14645 11.1464L11.2929 8H2.5C2.22386 8 2 7.77614 2 7.5C2 7.22386 2.22386 7 2.5 7H11.2929L8.14645 3.85355C7.95118 3.65829 7.95118 3.34171 8.14645 3.14645Z" fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"></path></svg>
+                                <a class="folio-list__proj-link"
+                                    href="https://medium.com/@manishmehta_66970/how-conversational-ai-is-shaping-the-future-of-ux-design-7ac667ea945c"
+                                    title="project link" target="_blank">
+                                    <svg width="15" height="15" viewBox="0 0 15 15" fill="none"
+                                        xmlns="http://www.w3.org/2000/svg">
+                                        <path
+                                            d="M8.14645 3.14645C8.34171 2.95118 8.65829 2.95118 8.85355 3.14645L12.8536 7.14645C13.0488 7.34171 13.0488 7.65829 12.8536 7.85355L8.85355 11.8536C8.65829 12.0488 8.34171 12.0488 8.14645 11.8536C7.95118 11.6583 7.95118 11.3417 8.14645 11.1464L11.2929 8H2.5C2.22386 8 2 7.77614 2 7.5C2 7.22386 2.22386 7 2.5 7H11.2929L8.14645 3.85355C7.95118 3.65829 7.95118 3.34171 8.14645 3.14645Z"
+                                            fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"></path>
+                                    </svg>
                                 </a>
                             </li> <!--end folio-list__item -->
 
@@ -495,12 +662,23 @@
                     <div class="column lg-6 md-5 tab-6 stack-on-550 contact-block">
                         <h3 class="text-pretitle">Reach me at</h3>
                         <p class="contact-links">
-                            <a href="javascript:void(0);" onclick="copyToClipboard('mehtamanish040@gmail.com')" style="display: inline-flex; align-items: center; gap: 12px; cursor: pointer;">
-                                <svg class="lucide lucide-mail" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                            <a href="javascript:void(0);" onclick="copyToClipboard('mehtamanish040@gmail.com')"
+                                style="display: inline-flex; align-items: center; gap: 12px; cursor: pointer;">
+                                <svg class="lucide lucide-mail" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <rect x="2" y="4" width="20" height="16" rx="2" />
+                                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                                </svg>
                                 mehtamanish040@gmail.com
                             </a> <br>
                             <a href="tel:+918860685566" style="display: inline-flex; align-items: center; gap: 12px;">
-                                <svg class="lucide lucide-phone" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                                <svg class="lucide lucide-phone" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <path
+                                        d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                                </svg>
                                 +91 8860 68 5566
                             </a>
                         </p>
@@ -508,7 +686,8 @@
                     <div class="column lg-6 md-5 tab-6 stack-on-550 contact-block">
                         <h3 class="text-pretitle">Social</h3>
                         <ul class="contact-social">
-                            <li><a href="https://linkedin.com/in/manish-raja-685260176" target="_blank">LinkedIn</a></li>
+                            <li><a href="https://linkedin.com/in/manish-raja-685260176" target="_blank">LinkedIn</a>
+                            </li>
                             <li><a href="https://www.youtube.com/@sattvish" target="_blank">YouTube</a></li>
                             <li><a href="https://www.behance.net/mannmehta" target="_blank">Behance</a></li>
                         </ul>
@@ -526,13 +705,17 @@
 
             <div class="row">
                 <div class="column ss-copyright">
-                    <span>© Copyright Manish 2025</span> 
+                    <span>© Copyright Manish 2025</span>
                     <span>Design by <a href="#">Manish Raja</a></span>
                 </div>
 
                 <div class="ss-go-top">
                     <a class="smoothscroll" title="Back to Top" href="#top">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill-rule="evenodd" clip-rule="evenodd"><path d="M11 2.206l-6.235 7.528-.765-.645 7.521-9 7.479 9-.764.646-6.236-7.53v21.884h-1v-21.883z"/></svg>
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill-rule="evenodd"
+                            clip-rule="evenodd">
+                            <path
+                                d="M11 2.206l-6.235 7.528-.765-.645 7.521-9 7.479 9-.764.646-6.236-7.53v21.884h-1v-21.883z" />
+                        </svg>
                     </a>
                 </div>
             </div>
@@ -550,17 +733,3 @@
 </body>
 
 </html>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
